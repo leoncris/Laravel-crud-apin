@@ -33,8 +33,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/productos/{id}',[productosController::class, 'update'] );
         //actualizacion  de un producto 
         Route::patch('/productos/{id}',[productosController::class, 'updatereg'] );
+
+       Route::get('/facturas',[facturasController::class, 'index'] );
+        Route::get('/existencia/{bode}/{vend}/{art}',[ExistenciasController::class, 'consultaexist'] );
+
+        
 });
 
 
-  Route::get('/facturas',[facturasController::class, 'index'] );
-  Route::get('/existencia/{bode}/{vend}/{art}',[ExistenciasController::class, 'consultaexist'] );
